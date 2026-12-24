@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lingualyzer"
+version = "0.1.0"
+description = "Arabic localization quality analysis with multilingual NLP"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Shahad Almutairi" }]
+requires-python = ">=3.10"
+keywords = ["arabic", "nlp", "localization", "translation-quality", "xliff"]
+dependencies = [
+    "streamlit>=1.41,<2",
+    "sentence-transformers>=3.3,<4",
+    "torch>=2.2,<3",
+    "pandas>=2.2,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.6,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/ShahadA-lmutairi/LinguAlyzer"
+Demo = "https://lingualyzer-j46qnmpej563zcfh79exbv.streamlit.app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["naturalness/notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]
