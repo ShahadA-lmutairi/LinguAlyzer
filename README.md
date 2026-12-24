@@ -15,6 +15,7 @@ Arabic localization quality analysis with multilingual NLP, and a research datas
 ![License: MIT](https://img.shields.io/badge/License-MIT-0D594D)
 
 [Live demo](https://lingualyzer-j46qnmpej563zcfh79exbv.streamlit.app) ·
+[Case study](https://shahada-lmutairi.github.io/LinguAlyzer/case-study.html) ·
 [Research: translation naturalness](naturalness) ·
 [iOS app](https://github.com/ShahadA-lmutairi/LinguAlyzer-iOS)
 
