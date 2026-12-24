@@ -1,12 +1,12 @@
 
-import re
 import pandas as pd
 import streamlit as st
 from sentence_transformers import SentenceTransformer, util
 
 import xliff
-from checks import (arabic_ratio, extract_numbers, extract_placeholders,
-                    length_ratio, strip_tags)
+from checks import (arabic_ratio, consistency_score, extract_numbers,
+                    extract_placeholders, length_ratio, parse_glossary,
+                    score_total, strip_tags, terminology_score)
 
 st.set_page_config(
     page_title="LinguAlyzer",
@@ -164,38 +164,6 @@ def semantic_similarity(source: str, target: str) -> float:
     score = util.cos_sim(emb[0], emb[1]).item()
     return max(0.0, min(1.0, score))
 
-def terminology_score(source: str, target: str, glossary: dict):
-    matched, missed = [], []
-    s = source.lower()
-    for en, ar in glossary.items():
-        if en.lower() in s:
-            (matched if ar in target else missed).append((en, ar))
-    total = len(matched) + len(missed)
-    return (1.0 if total == 0 else len(matched) / total), matched, missed
-
-def consistency_score(source, target, extractor):
-    return 1.0 if extractor(source) == extractor(target) else 0.0
-
-def score_total(semantic, terminology, arabic, length, placeholders, numbers):
-    length_component = 1.0 if 0.55 <= length <= 1.8 else 0.6
-    return round(100 * (
-        semantic * .50 +
-        terminology * .18 +
-        arabic * .10 +
-        length_component * .07 +
-        placeholders * .08 +
-        numbers * .07
-    ))
-
-def parse_glossary(text):
-    g = {}
-    for line in text.splitlines():
-        if "=" in line:
-            a,b = line.split("=",1)
-            if a.strip() and b.strip():
-                g[a.strip()] = b.strip()
-    return g
-
 def analyze(source, target, glossary):
     sem = semantic_similarity(source, target)
     term, matched, missed = terminology_score(source, target, glossary)
@@ -206,12 +174,18 @@ def analyze(source, target, glossary):
     total = score_total(sem, term, arab, lr, ph, num)
 
     issues = []
-    if sem < .60: issues.append(("Meaning", "Semantic alignment may need review."))
-    if missed: issues.append(("Terminology", "Some glossary terms are inconsistent."))
-    if arab < .85: issues.append(("Script", "Target contains noticeable non-Arabic text."))
-    if not (.55 <= lr <= 1.8): issues.append(("Length", "Target/source length ratio is unusual."))
-    if not ph: issues.append(("Placeholders", "Placeholder tokens are not preserved."))
-    if not num: issues.append(("Numbers", "Numeric values differ between source and target."))
+    if sem < .60:
+        issues.append(("Meaning", "Semantic alignment may need review."))
+    if missed:
+        issues.append(("Terminology", "Some glossary terms are inconsistent."))
+    if arab < .85:
+        issues.append(("Script", "Target contains noticeable non-Arabic text."))
+    if not (.55 <= lr <= 1.8):
+        issues.append(("Length", "Target/source length ratio is unusual."))
+    if not ph:
+        issues.append(("Placeholders", "Placeholder tokens are not preserved."))
+    if not num:
+        issues.append(("Numbers", "Numeric values differ between source and target."))
 
     return dict(overall=total, semantic=sem, terminology=term, arabic_ratio=arab,
                 length_ratio=lr, placeholders=ph, numbers=num, issues=issues, missed_terms=missed)

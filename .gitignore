@@ -1,4 +1,39 @@
+# Python
 __pycache__/
-*.pyc
-naturalness/notebooks/out/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+
+# Testing and linting caches
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+naturalness/notebooks/out/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini

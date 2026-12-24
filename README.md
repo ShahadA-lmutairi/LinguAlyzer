@@ -11,8 +11,11 @@ Arabic localization quality analysis with multilingual NLP, and a research datas
 ![Sentence Transformers](https://img.shields.io/badge/Sentence--Transformers-multilingual-0D594D)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-baselines-F7931E?logo=scikitlearn&logoColor=white)
 ![Arabic NLP](https://img.shields.io/badge/focus-Arabic%20NLP-0D594D)
+[![Web app tests](https://github.com/ShahadA-lmutairi/LinguAlyzer/actions/workflows/web-tests.yml/badge.svg)](https://github.com/ShahadA-lmutairi/LinguAlyzer/actions/workflows/web-tests.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-0D594D)
 
 [Live demo](https://lingualyzer-j46qnmpej563zcfh79exbv.streamlit.app) ·
+[Case study](https://shahada-lmutairi.github.io/LinguAlyzer/case-study.html) ·
 [Research: translation naturalness](naturalness) ·
 [iOS app](https://github.com/ShahadA-lmutairi/LinguAlyzer-iOS)
 
@@ -151,3 +154,11 @@ LinguAlyzer/
 ## Author
 
 **Shahad**, applied linguist (M.A. Applied Linguistics) working on Arabic NLP, localization and data. Trained in corpus linguistics (Lancaster University) and digital content localization (Middlebury Institute).
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, and guidelines.
+
+## License
+
+Released under the [MIT License](LICENSE).
