@@ -215,6 +215,12 @@ html,body{overflow-x:clip}.marquee{overflow:clip;max-width:100vw;border-block:1p
  .marquee-track{animation:none}.float-word{animation:none}.pulse-btn{animation:none}
  .reveal:not(.in) .sec-head h2{transform:none;opacity:1}
 }
+
+/* hero image ratio + mobile tilt fix */
+.phone{align-self:start}
+.phone img,.shot img{height:auto;aspect-ratio:440/876;object-fit:cover;object-position:top center}
+.hero{overflow-x:clip;overflow-y:visible}
+@media(max-width:860px){.phone{transform:none!important}}
 </style><noscript><style>.reveal{opacity:1!important;transform:none!important}.shot{opacity:1!important}</style></noscript></head><body>
 <div id="progressBar" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -535,11 +541,11 @@ const hero=document.querySelector('.hero');
  el.style.cssText=`left:${x}%;top:${y}%;font-size:${s}px;--r:${r}deg;animation-delay:${i*1.3}s`;
  if(/[\u0600-\u06FF]/.test(w))el.lang='ar';hero.appendChild(el);});
 const phone=document.querySelector('.phone');
-if(phone&&!REDUCED){
+if(phone&&!REDUCED&&matchMedia('(pointer:fine) and (min-width:861px)').matches){
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();
   const dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
   phone.style.transform=`perspective(900px) rotateY(${dx*9}deg) rotateX(${-dy*7}deg) rotate(1.6deg)`;});
- hero.addEventListener('pointerleave',()=>phone.style.transform='');
+ const resetTilt=()=>phone.style.transform='';hero.addEventListener('pointerleave',resetTilt);hero.addEventListener('pointerup',resetTilt);hero.addEventListener('pointercancel',resetTilt);
 }
 /* Try it pulse + demo pulse on arrival */
 document.querySelectorAll('a.btn[href="#demo"]').forEach(a=>{
